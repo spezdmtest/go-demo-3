@@ -21,6 +21,7 @@ import "fmt"
 func main() {
 	bookmarks := map[string]string{}
 	fmt.Println("Застосунок для керування закладками")
+Menu:
 	for {
 		variant := getMenu()
 		switch variant {
@@ -31,8 +32,7 @@ func main() {
 		case 3:
 			bookmarks = deleteBoomarks(bookmarks)
 		case 4:
-			fmt.Println("Вихід з програми")
-			break
+			break Menu
 		}
 	}
 
