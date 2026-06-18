@@ -20,6 +20,12 @@ import "fmt"
 type bookmarkMap = map[string]string
 
 func main() {
+	m := bookmarkMap{}
+	m["A"] = "1"
+	m["B"] = "2"
+	m["C"] = "3"
+	fmt.Println(len(m))
+
 	bookmarks := bookmarkMap{}
 	fmt.Println("Застосунок для керування закладками")
 Menu:
