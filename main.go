@@ -19,12 +19,21 @@ import "fmt"
 */
 type bookmarkMap = map[string]string
 
+func add(a [1]string) {
+	a[0] = "2"
+	fmt.Println(a)
+
+}
 func main() {
-	m := make(bookmarkMap, 3)
-	m["A"] = "1"
-	m["B"] = "2"
-	m["C"] = "3"
-	fmt.Println(len(m))
+	a := [1]string{"1"}
+	add(a)
+	fmt.Println(a)
+
+	// m := make(bookmarkMap, 3)
+	// m["A"] = "1"
+	// m["B"] = "2"
+	// m["C"] = "3"
+	// fmt.Println(len(m))
 
 	bookmarks := bookmarkMap{}
 	fmt.Println("Застосунок для керування закладками")
@@ -35,9 +44,9 @@ Menu:
 		case 1:
 			printBookmarks(bookmarks)
 		case 2:
-			bookmarks = addBookmarks(bookmarks)
+			addBookmarks(bookmarks)
 		case 3:
-			bookmarks = deleteBoomarks(bookmarks)
+			deleteBoomarks(bookmarks)
 		case 4:
 			break Menu
 		}
@@ -86,7 +95,7 @@ func printBookmarks(bookmarks bookmarkMap) {
 	}
 }
 
-func addBookmarks(bookmarks bookmarkMap) bookmarkMap {
+func addBookmarks(bookmarks bookmarkMap) {
 	var newBookmarkKey string
 	var newBookmarkValue string
 	fmt.Print("Введіть назву: ")
@@ -94,13 +103,12 @@ func addBookmarks(bookmarks bookmarkMap) bookmarkMap {
 	fmt.Print("Введіть посилання:  ")
 	fmt.Scan(&newBookmarkValue)
 	bookmarks[newBookmarkKey] = newBookmarkValue
-	return bookmarks
+
 }
 
-func deleteBoomarks(bookmarks bookmarkMap) bookmarkMap {
+func deleteBoomarks(bookmarks bookmarkMap) {
 	var bookmarkKeyToDelete string
 	fmt.Print("Введіть значення:")
 	fmt.Scan(&bookmarkKeyToDelete)
 	delete(bookmarks, bookmarkKeyToDelete)
-	return bookmarks
 }
