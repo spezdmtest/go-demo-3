@@ -17,9 +17,10 @@ import "fmt"
 
     При виборі пункту 4 — завершити роботу програми.
 */
+type bookmarkMap = map[string]string
 
 func main() {
-	bookmarks := map[string]string{}
+	bookmarks := bookmarkMap{}
 	fmt.Println("Застосунок для керування закладками")
 Menu:
 	for {
@@ -70,7 +71,7 @@ func getMenu() int {
 	return variant
 }
 
-func printBookmarks(bookmarks map[string]string) {
+func printBookmarks(bookmarks bookmarkMap) {
 	if len(bookmarks) == 0 {
 		fmt.Println("Поки немає закладок")
 	}
@@ -79,7 +80,7 @@ func printBookmarks(bookmarks map[string]string) {
 	}
 }
 
-func addBookmarks(bookmarks map[string]string) map[string]string {
+func addBookmarks(bookmarks bookmarkMap) bookmarkMap {
 	var newBookmarkKey string
 	var newBookmarkValue string
 	fmt.Print("Введіть назву: ")
@@ -90,7 +91,7 @@ func addBookmarks(bookmarks map[string]string) map[string]string {
 	return bookmarks
 }
 
-func deleteBoomarks(bookmarks map[string]string) map[string]string {
+func deleteBoomarks(bookmarks bookmarkMap) bookmarkMap {
 	var bookmarkKeyToDelete string
 	fmt.Print("Введіть значення:")
 	fmt.Scan(&bookmarkKeyToDelete)
